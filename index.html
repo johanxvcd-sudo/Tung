@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>TERMINAL CRONONAUTA - [SISTEMA UNIFICADO V2.1]</title>
+    <style>
+        :root {
+            --neon-cian: #00f3ff;
+            --neon-magenta: #ff00ff;
+            --neon-yellow: #fff01f;
+            --bg-deep: #050505;
+            --terminal-green: #39ff14;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--neon-cian);
+            font-family: 'Courier New', monospace;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Efecto CRT Scanlines */
+        body::after {
+            content: " ";
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 100;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+
+        header {
+            border: 1px solid var(--neon-cian);
+            padding: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: inset 0 0 15px var(--neon-cian);
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-auto-rows: 1fr; /* Altura uniforme para todos los nodos */
+            gap: 25px;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .node-card {
+            border: 1px solid var(--neon-magenta);
+            padding: 25px;
+            background: rgba(255, 0, 255, 0.03);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        .node-card:hover {
+            box-shadow: 0 0 15px var(--neon-magenta);
+            transform: scale(1.02);
+        }
+
+        .tag {
+            font-size: 0.65rem;
+            background: var(--neon-cian);
+            color: #000;
+            padding: 2px 6px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+            align-self: flex-start;
+        }
+
+        h2 {
+            font-size: 1.1rem;
+            color: var(--neon-yellow);
+            margin: 10px 0;
+            text-transform: uppercase;
+        }
+
+        p {
+            font-size: 0.85rem;
+            line-height: 1.4;
+            flex-grow: 1;
+        }
+
+        .media-slot {
+            height: 180px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.1);
+            overflow: hidden;
+        }
+
+        .btn-action {
+            background: transparent;
+            color: var(--terminal-green);
+            border: 1px solid var(--terminal-green);
+            padding: 12px;
+            width: 100%;
+            margin-top: auto;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .btn-action:hover {
+            background: var(--terminal-green);
+            color: black;
+        }
+
+        #nodo-03 { opacity: 0.3; filter: grayscale(1); pointer-events: none; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>TERMINAL CRONONAUTA: PROTOCOLO DE RECONSTRUCCIÓN</h1>
+    <p>ESTADO: [SISTEMA_SINCRONIZADO] // SECTORES: 09/09</p>
+</header>
+
+<div class="dashboard">
+
+    <!-- NODO 01: EL ARCHIVERO -->
+    <div class="node-card">
+        <span class="tag">01. INICIACIÓN</span>
+        <h2>EL ARCHIVERO</h2>
+        <p>Registros de alerta sobre el Gran Olvido. La misión de rescate de la memoria comienza aquí.</p>
+        <button class="btn-action" onclick="window.open('https://drive.google.com/file/d/1esHXFkcpBieMlVit_XlYLH6VMPtXO7Wy/view?usp=drive_link', '_blank')">Abrir Presentación</button>
+    </div>
+
+    <!-- NODO 02: VALIDACIÓN -->
+    <div class="node-card">
+        <span class="tag">02. SEGURIDAD</span>
+        <h2>GLIFOS DE ACCESO</h2>
+        <p>Demuestra tu competencia técnica para estabilizar la línea temporal del sector 03.</p>
+        <input type="text" id="clave" style="background:#000; color:var(--terminal-green); border:1px solid var(--neon-cian); padding:10px; text-align:center; width:90%; margin: 10px 0;" placeholder="CLAVE">
+        <button class="btn-action" onclick="validar()">Validar Glifos</button>
+    </div>
+
+    <!-- NODO 03: CÁPSULA (BLOQUEADO) -->
+    <div class="node-card" id="nodo-03">
+        <span class="tag">03. RECOPILACIÓN</span>
+        <h2>CÁPSULA DEL TIEMPO</h2>
+        <p>Archivo social de entrevistas. Solo accesible para Crononautas certificados.</p>
+        <button class="btn-action" onclick="window.open('https://drive.google.com/drive/folders/1LWoVY-fOeEVJqdG7nW1ICAszyEI-SiNX?usp=sharing', '_blank')">Acceder a Drive</button>
+    </div>
+
+    <!-- NODO 04: INFOGRAFÍA (ACTUALIZADO) -->
+    <div class="node-card">
+        <span class="tag">04. VISUALIZACIÓN</span>
+        <h2>INFOGRAFÍA</h2>
+        <p>Análisis crítico de patrones urbanos para transformar datos en conocimiento sólido [1].</p>
+        <button class="btn-action" onclick="window.open('https://drive.google.com/file/d/1tJxROJbjAZWvKvtolH6goPOzPvaMEzLk/view?usp=sharing', '_blank')">Analizar Patrones</button>
+    </div>
+
+    <!-- NODO 05: MAPA MENTAL (ACTUALIZADO) -->
+    <div class="node-card">
+        <span class="tag">05. SÍNTESIS</span>
+        <h2>MAPA MENTAL</h2>
+        <p>Cartografía de las capas de la Ciudad Hojaldre: una visión híbrida del barrio [6, 7].</p>
+        <button class="btn-action" onclick="window.open('https://drive.google.com/file/d/1iU9J2CrnEbHAV4cEPCxh9YGsREPuH45k/view?usp=sharing', '_blank')">Ver Capas</button>
+    </div>
+
+    <!-- NODO 06: AUDIOVISUAL -->
+    <div class="node-card">
+        <span class="tag">06. AUDIOVISUAL</span>
+        <h2>REGISTRO VIVO</h2>
+        <div class="media-slot">
+            <iframe src="https://www.youtube.com/embed/kA__DLV3Cr4" style="width:100%; height:100%; border:0;" allowfullscreen></iframe>
+        </div>
+        <button class="btn-action" onclick="window.open('https://www.youtube.com/watch?v=kA__DLV3Cr4', '_blank')">Pantalla Completa</button>
+    </div>
+
+    <!-- NODO 07: GEOCACHING -->
+    <div class="node-card">
+        <span class="tag">07. GEOCACHING</span>
+        <h2>GLIFO KIEV</h2>
+        <div class="media-slot" style="background:white; border: 2px solid var(--neon-yellow);">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://drive.google.com/file/d/187yt754woql9Cb6x-7FZzUb5RDvr4nvy/view?usp=sharing" alt="Glifo QR" style="height:150px;">
+        </div>
+        <button class="btn-action" style="color:var(--neon-yellow); border-color:var(--neon-yellow);">Activar GPS</button>
+    </div>
+
+    <!-- NODO 08: MINECRAFT -->
+    <div class="node-card">
+        <span class="tag">08. INMERSIÓN</span>
+        <h2>SÍNTESIS MINECRAFT</h2>
+        <p>Espacio de co-creación colectiva. La reconstrucción final de la ciberciudad [3].</p>
+        <button class="btn-action">Ingresar al Mundo</button>
+    </div>
+
+    <!-- NODO 09: REPLIT -->
+    <div class="node-card" style="border-color: var(--neon-cian);">
+        <span class="tag">09. CONVERGENCIA</span>
+        <h2>PORTAL REPLIT</h2>
+        <p>Interfaz de simulación final del Yo Cyborg en la red global [5].</p>
+        <button class="btn-action" onclick="window.open('https://crononauta-cyborg--johanxvcd.replit.app/', '_blank')">Iniciar Simulación</button>
+    </div>
+
+</div>
+
+<script>
+    function validar() {
+        const input = document.getElementById('clave').value.toUpperCase().trim();
+        if (input === "CRONOS2026") {
+            const n3 = document.getElementById('nodo-03');
+            n3.style.opacity = "1";
+            n3.style.filter = "none";
+            n3.style.pointerEvents = "auto";
+            alert("ACCESO CONCEDIDO: El fragmento de memoria ha sido restaurado.");
+        } else {
+            alert("DATOS ERRÓNEOS: La clave no es válida.");
+        }
+    }
+</script>
+
+</body>
+</html>
